@@ -1,0 +1,12 @@
+{
+  "planets": [
+    { "naam": "Woestijn", "kleur": "#d89b4a", "beschrijving": "Droge wereld met verborgen voorraden.", "effect": { "actie": "addEnergy", "waarde": 2, "omschrijving": "+2 energy door brandstofcellen." }, "achtergrondkleur": "#4a321e" },
+    { "naam": "IJs", "kleur": "#9fd8ff", "beschrijving": "Bevroren wereld vol stormen.", "effect": { "actie": "skipTurn", "waarde": 1, "omschrijving": "Sla 1 beurt over door extreme kou." }, "achtergrondkleur": "#173447" },
+    { "naam": "Bos", "kleur": "#75d377", "beschrijving": "Rustige bosplaneet met tempelresten.", "effect": { "actie": "repairSkip", "waarde": 1, "omschrijving": "Herstel 1 skipbeurt." }, "achtergrondkleur": "#17351f" },
+    { "naam": "Lava", "kleur": "#ff6b42", "beschrijving": "Instabiele vulkaanplaneet.", "effect": { "actie": "removeEnergy", "waarde": 3, "omschrijving": "-3 energy door hitteschade." }, "achtergrondkleur": "#421414" },
+    { "naam": "Ruimtestation", "kleur": "#d8dde8", "beschrijving": "Station vol monteurs en shuttles.", "effect": { "actie": "moveForward", "waarde": 3, "omschrijving": "Ga 3 vakjes vooruit." }, "achtergrondkleur": "#242936" },
+    { "naam": "Jungle", "kleur": "#2fbf71", "beschrijving": "Levende paden blokkeren je route.", "effect": { "actie": "moveBackward", "waarde": 2, "omschrijving": "Ga 2 vakjes terug." }, "achtergrondkleur": "#123421" },
+    { "naam": "Water", "kleur": "#4db7ff", "beschrijving": "Oceaanwereld met diepe energie.", "effect": { "actie": "doubleNextEnergy", "waarde": 1, "omschrijving": "Verdubbel de volgende energywinst." }, "achtergrondkleur": "#12304a" },
+    { "naam": "Maan", "kleur": "#c9c7bc", "beschrijving": "Stille maan met observatoria.", "effect": { "actie": "setSpecialPower", "waarde": 1, "omschrijving": "Krijg Maanzicht." }, "achtergrondkleur": "#2e2e35" }
+  ]
+}

@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Orbitale Raad, een offline speelbare sci-fi browsergame." />
+    <meta name="theme-color" content="#050814" />
+    <title>Orbitale Raad</title>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hud" aria-label="App bediening">
+        <button class="pill-button" id="installAppButton" type="button" hidden>Installeer</button>
+        <button class="pill-button" id="muteButton" type="button" aria-pressed="false">Geluid aan</button>
+        <label class="volume-control" for="volumeSlider">
+          <span>Volume</span>
+          <input id="volumeSlider" type="range" min="0" max="100" value="65" />
+          <output id="volumeValue" for="volumeSlider">65%</output>
+        </label>
+      </section>
+
+      <section class="start-screen" id="startScreen" aria-labelledby="gameTitle">
+        <div class="title-stage">
+          <p class="eyebrow">Offline sci-fi boardgame</p>
+          <h1 id="gameTitle">Orbitale Raad</h1>
+          <div class="button-row">
+            <button class="button button-primary" id="openSetupButton" type="button">Start Game</button>
+            <button class="button button-secondary" id="continueGameButton" type="button" hidden>
+              Verder spelen
+            </button>
+            <button class="button button-secondary" id="settingsButton" type="button">Instellingen</button>
+          </div>
+        </div>
+
+        <form class="setup-panel" id="setupForm" hidden>
+          <header class="panel-header">
+            <div>
+              <p class="eyebrow">Setup</p>
+              <h2>Spelers</h2>
+            </div>
+            <output id="playerCountLabel" for="playerCountInput">2 spelers</output>
+          </header>
+
+          <label class="field">
+            <span>Aantal spelers</span>
+            <select id="playerCountInput">
+              <option value="2">2 spelers</option>
+              <option value="3">3 spelers</option>
+              <option value="4">4 spelers</option>
+              <option value="5">5 spelers</option>
+              <option value="6">6 spelers</option>
+              <option value="7">7 spelers</option>
+              <option value="8">8 spelers</option>
+            </select>
+          </label>
+
+          <div class="player-form-list" id="playerForms"></div>
+
+          <div class="button-row">
+            <button class="button button-ghost" id="backButton" type="button">Terug</button>
+            <button class="button button-primary" type="submit">Start</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="game-screen" id="gameScreen" hidden>
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Sector actief</p>
+            <h2>Orbitale Raad</h2>
+          </div>
+          <button class="button button-secondary" id="gameSettingsButton" type="button">Instellingen</button>
+        </header>
+
+        <section class="game-layout">
+          <section class="board-panel" aria-label="Speelbord">
+            <svg id="gameBoard" class="game-board" role="img" aria-label="Speelbord met 80 vakjes"></svg>
+          </section>
+
+          <aside class="info-panel">
+            <h2>Status</h2>
+            <p id="statusText">Laden...</p>
+
+            <h2>Beurt</h2>
+            <section class="turn-panel">
+              <p class="current-player" id="currentPlayerText">Geen speler actief</p>
+              <button class="dice-button" id="rollDiceButton" type="button">
+                <span id="diceValue">1</span>
+              </button>
+              <p id="diceMessage">Klik op de dobbelsteen om te gooien.</p>
+            </section>
+
+            <h2>Kaart</h2>
+            <article class="card-panel is-empty" id="cardPanel" aria-live="polite">
+              <p id="cardTypeText">Geen kaart</p>
+              <h3 id="cardTitleText">Nog geen kaart getrokken</h3>
+              <p id="cardDescriptionText">Land op een speciaal vakje om een kaart te trekken.</p>
+              <p id="cardEffectText">Effect: geen</p>
+            </article>
+
+            <h2>Spelers</h2>
+            <ul class="player-summary" id="playerSummary"></ul>
+          </aside>
+        </section>
+      </section>
+    </main>
+
+    <script src="./js/player.js" defer></script>
+    <script src="./js/board.js" defer></script>
+    <script src="./js/dice.js" defer></script>
+    <script src="./js/cards.js" defer></script>
+    <script src="./js/sound.js" defer></script>
+    <script src="./js/storage.js" defer></script>
+    <script src="./js/pwa.js" defer></script>
+    <script src="./js/ui.js" defer></script>
+    <script src="./js/game.js" defer></script>
+  </body>
+</html>
